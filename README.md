@@ -17,6 +17,21 @@ On Debian-based Linux checking updates by Apt package manager.<br>
 
 ## Getting started
 
+### Debian stable release notifications
+
+On Debian, install the local release lookup tool once:
+
+```sh
+sudo apt install distro-info
+```
+
+Keep `distro-info-data` up to date. The notifier compares
+`debian-distro-info --stable --release` with `VERSION_ID` in `/etc/os-release`.
+A newer stable major release triggers a notification even if APT reports no
+package updates. Equal or older releases do not trigger a release notification.
+If the tool is missing, the regular package check still runs. Debian derivatives
+and DietPi retain their existing checks.
+
 ### Download binary
 
 Sysup-notifier binaries are available for **amd64, armv7 or arm64**. Ready to download from release. <br>
